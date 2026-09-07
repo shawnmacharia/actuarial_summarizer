@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "actuarial-summarizer"
+version = "0.1.0"
+description = "Local PDF financial metrics extraction pipeline"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.0",
+    "pydantic>=2.0",
+    "pymupdf>=1.23",
+    "requests>=2.0",
+]
+
+[project.scripts]
+financial-summarizer = "pdf_extractor.summarizer:run"
+pdf-extract = "pdf_extractor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

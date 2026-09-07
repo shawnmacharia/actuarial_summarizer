@@ -1,14 +1,18 @@
 # Python
 __pycache__/
+*.egg-info/
+.pytest_cache/
 *.pyc
 *.pyo
 .env
 
-# Outputs (optional - remove if you want to show results)
-outputs/
+# Generated outputs
+data/output/*
+!data/output/.gitkeep
 
-# Large PDFs (too big for GitHub)
-pdfs/
+# Large PDFs (keep the reusable fixture under data/input)
+data/input/*.pdf
+!data/input/sample.pdf
 
 # Jupyter
 .ipynb_checkpoints/
